@@ -1,0 +1,35 @@
+---
+title: "What Drives Corporate Credit Spreads?"
+author: "Jovanni Reyes"
+output: html_document
+---
+
+## Research question
+Can U.S. macroeconomic indicators forecast next-month changes in the Moody's Baa–Aaa spread? We compare OLS, LASSO, random forest and a no-change benchmark.
+
+## Data and methodology
+The 21 FRED series in `raw/` are aggregated to calendar months. The spread is BAA minus AAA; the target is the next month's spread minus today's spread. Selected macro variables are lagged one month, annual growth rates are lagged one month, and quarterly lending standards are carried forward and lagged three months. Revised data and approximate publication lags limit real-time interpretation. Training ends November 2019; testing begins January 2020. Five expanding validation folds with a one-month gap tune LASSO and random forest. Errors are reported in basis points.
+
+## Execute analysis
+```{r analysis, message=FALSE}
+source('analysis.R', local=knitr::knit_global())
+```
+
+## Data audit and descriptive statistics
+```{r}
+knitr::kable(audit)
+knitr::kable(read.csv('summary.csv'))
+```
+
+## Results
+```{r}
+knitr::kable(metrics, digits=4)
+knitr::kable(read.csv('coefficients.csv'), digits=5)
+```
+
+```{r figures, echo=FALSE, out.width='100%'}
+knitr::include_graphics(c('spread.png','predictor_correlations.png','model_errors.png','forecast.png'))
+```
+
+## Interpretation and limitations
+Compare each model against no change, not only against OLS. Forecasting associations are not causal effects. R's randomForest and glmnet implementations may differ from the earlier Python analysis; use the results above when updating the presentation and report. This R implementation has not yet been executed in the authoring environment.
