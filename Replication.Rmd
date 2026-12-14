@@ -32,4 +32,4 @@ knitr::include_graphics(c('spread.png','predictor_correlations.png','model_error
 ```
 
 ## Interpretation and limitations
-Compare each model against no change, not only against OLS. Forecasting associations are not causal effects. R's randomForest and glmnet implementations may differ from the earlier Python analysis; use the results above when updating the presentation and report. This R implementation has not yet been executed in the authoring environment.
+Compare each model against no change, not only against OLS. Forecasting associations are not causal effects. R's randomForest and glmnet implementations may differ from the earlier Python analysis; use the results above when updating the presentation and report.
